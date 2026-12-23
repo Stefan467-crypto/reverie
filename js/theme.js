@@ -1,18 +1,21 @@
 // Favorite: se păstrează în browserul vizitatorului, ca să le regăsească la revenire.
 (() => {
   const KEY = "rv_favs";
-  const L = { ro: ["Favorite", "Sună", "Apasă pe inimă la un anunț și îl găsești aici."], ru: ["Избранное", "Позвонить", "Нажмите на сердце у объявления, и оно появится здесь."], en: ["Saved", "Call", "Tap the heart on a listing to keep it here."] };
+  const L = { ro: ["Favorite", "Apasă pe inimă la un anunț și îl găsești aici."], ru: ["Избранное", "Нажмите на сердце у объявления, и оно появится здесь."], en: ["Saved", "Tap the heart on a listing to keep it here."] };
   const t = () => L[document.documentElement.lang] || L.ro;
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
   let favs = load();
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-  const call = el("a", { href: "tel:+37379844040" }), open = el("button", { type: "button" });
+  const open = el("button", { type: "button", className: "rv-open" });
   const box = el("dialog", { className: "rv-fav" });
-  const bar = el("div", { className: "rv-bar" }, call, open);
-  document.body.append(bar, box);
-  const onScroll = () => bar.classList.toggle("rv-hide", scrollY < 300);
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  const wide = matchMedia("(min-width:992px)");
+  const place = () => {
+    const actions = document.querySelector("nav.navbar .nav-actions"), burger = document.querySelector("nav.navbar .navbar-hamburger");
+    if (wide.matches && actions) actions.append(open); else burger?.before(open);
+  };
+  wide.addEventListener("change", place);
+  place();
+  document.body.append(box);
 
   const toggle = item => {
     favs = favs.some(f => f.u === item.u) ? favs.filter(f => f.u !== item.u) : [item, ...favs];
@@ -20,15 +23,15 @@
     draw();
   };
   const draw = () => {
-    call.textContent = t()[1];
-    open.textContent = `♥ ${t()[0]} (${favs.length})`;
+    open.textContent = `♡ ${favs.length || ""}`;
+    open.ariaLabel = t()[0];
     document.querySelectorAll(".rv-heart").forEach(h => { const on = favs.some(f => f.u === h.dataset.u); h.setAttribute("aria-pressed", on); h.textContent = on ? "♥" : "♡"; });
     const close = el("button", { type: "button", textContent: "✕", onclick: () => box.close() });
     box.replaceChildren(el("header", {}, t()[0], close),
       ...(favs.length ? favs.map(f => el("div", { className: "rv-row" },
         el("img", { src: f.i, alt: "" }),
         el("a", { href: f.u }, el("b", { textContent: f.p }), f.t),
-        el("button", { type: "button", textContent: "✕", onclick: () => toggle(f) }))) : [el("p", { textContent: t()[2] })]));
+        el("button", { type: "button", textContent: "✕", onclick: () => toggle(f) }))) : [el("p", { textContent: t()[1] })]));
   };
   const scan = () => {
     let added = false;

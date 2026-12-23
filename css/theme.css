@@ -1,56 +1,109 @@
-/* Reverie: strat vizual peste style.css. Hero-ul rămâne cel original. */
-body .hero-visual-features{height:auto}
-body .hero-visual-features>div+div{margin-top:18px}
-body #categorii h2,body #oferte h2{font-family:'Playfair Display',Georgia,serif;font-weight:700}
-body .categories-grid{gap:14px}
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Reverie: un singur sistem vizual. Plat, linii fine, un singur accent. */
+:root{--a:#b71c1c;--ink:#18181b;--mu:#6b6b73;--l:#e4e4e7;--s:#f7f7f8;--r:8px}
+html body,html body :is(input,button,select,textarea,h1:not(.display-5),h2,h3,h4,h5,h6,a,p,span,div,label,td,th,li){font-family:Inter,system-ui,sans-serif}
+html body :is(.card,.filters-card,.category-card,.prop-card,.property-wrapper,.property-gallery,.gallery-image-container,.agent-hero-card,.agent-profile-card,.stat-card,.login-box,.sidebar,.agent-box){border:1px solid var(--l)!important;border-radius:var(--r)!important;box-shadow:none!important;background:#fff!important}
+html body :is(.btn,.sub-filter-btn,.sort-toggle,.dropdown-toggle,.form-control,.form-select,.choices__inner,.navbtn,.btn-apel,.login-form button,.property-actions>*){border-radius:var(--r)!important;box-shadow:none!important;transform:none!important}
+html body :is(.btn-danger,.property-actions>:first-child,.login-form button[type=submit],.sub-filter-btn.active){background:var(--a)!important;border-color:var(--a)!important;color:#fff!important}
+html body :is(.btn-outline-danger,.btn-outline-primary,.btn-outline-secondary){border-color:var(--l);color:var(--ink);background:#fff}
+html body :focus-visible{outline:2px solid var(--a);outline-offset:2px}
+
+/* pagina principală: hero-ul rămâne original */
+body .hero-visual-features{height:auto}body .hero-visual-features>div+div{margin-top:18px}
+body .categories-grid{gap:12px}
 @media(min-width:1100px){body .categories-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-body .category-card{border-radius:20px}
 
-body .prop-card{position:relative;border:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(60,10,10,.06),0 14px 34px rgba(60,10,10,.09);transition:transform .25s,box-shadow .25s}
-body .prop-card:has(a:focus-visible){outline:3px solid #b71c1c;outline-offset:2px}
+/* antet de categorie: compact */
+html body .minimal-hero{background:#fff!important;border-bottom:1px solid var(--l);padding:20px 0!important;min-height:0!important}
+html body .minimal-hero::before,html body .minimal-hero::after{display:none}
+html body .minimal-hero *{text-align:left!important}
+html body .minimal-hero h1{color:var(--ink)!important;font-size:2rem;margin:12px 0 4px!important}
+html body .minimal-hero p{color:var(--mu)!important;font-size:1rem;margin:0!important}
+html body .minimal-hero a{color:var(--ink)!important;border:0!important;padding:0!important;background:none!important}
+html body .apartments-section{padding-top:24px!important}
+
+/* carduri de anunț */
+html body .prop-card{position:relative;overflow:hidden}
+body .prop-card:has(a:focus-visible){outline:2px solid var(--a)}
+@media(hover:hover){html body .prop-card:hover{border-color:var(--ink)!important}}
 body .prop-card .prop-img-wrap{aspect-ratio:4/3;height:auto;overflow:hidden}
-body .prop-card .card-img-top{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-@media(hover:hover){body .prop-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(120,15,15,.18)}body .prop-card:hover .card-img-top{transform:scale(1.06)}}
-body .prop-card .card-body{display:flex;flex-direction:column;gap:14px;padding:16px}
-body .prop-card .card-head{flex-direction:column-reverse!important;flex-wrap:nowrap!important;gap:4px!important;margin:0 0 12px!important}
-body .prop-card .card-title{margin:0;min-height:0;font-size:1rem;font-weight:600}
-body .prop-card .card-price{font-size:1.6rem;font-weight:800;color:#b71c1c;margin:0;padding:0;background:none;border:0}
+body .prop-card .card-img-top{width:100%;height:100%;object-fit:cover}
+body .prop-card .card-body{display:flex;flex-direction:column;gap:12px;padding:14px;position:static!important}
+body .prop-card .card-head{flex-direction:column-reverse!important;flex-wrap:nowrap!important;gap:4px!important;margin:0 0 10px!important}
+body .prop-card .card-title{margin:0;min-height:0;font-size:.95rem;font-weight:500}
+body .prop-card .card-price{font-size:1.45rem;font-weight:700;color:var(--ink);margin:0;padding:0;background:none;border:0}
 body .prop-card .card-price i{display:none}
-body .prop-card .card-feature-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
-body .prop-card .feature-item{margin:0!important;padding:0!important;min-width:0!important;gap:8px!important}
-body .prop-card .card-actions{margin-top:auto}
-body .prop-card .card-actions a{display:block!important;width:100%!important;padding:11px!important;border-radius:12px!important;background:#b71c1c!important;border-color:#b71c1c!important;color:#fff!important}
+body .prop-card .card-feature-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+body .prop-card .feature-item{margin:0!important;padding:0!important;min-width:0}
+body .prop-card .feature-item i{color:var(--mu)}
+body .prop-card .card-actions{margin-top:auto;position:static!important}
+html body .prop-card .card-actions a{display:block;width:100%;padding:10px;position:static!important}
 body .prop-card .card-actions a::after{content:"";position:absolute;inset:0;z-index:2}
-@media(min-width:1200px){body[data-meta-title="meta.home_title"] #apartmentsGrid>div{flex:0 0 33.333%!important;max-width:33.333%!important;width:33.333%!important}}
+@media(min-width:1200px){body[data-meta-title="meta.home_title"] #apartmentsGrid>div{flex:0 0 33.333%!important;max-width:33.333%!important}}
 
-.rv-heart{position:absolute;top:12px;right:12px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#b71c1c;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.rv-heart[aria-pressed=true]{background:#b71c1c;color:#fff}
-.rv-bar{position:fixed;z-index:1040;right:20px;bottom:20px;display:flex;gap:10px}
-.rv-bar>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:50px;border:0;font-weight:700;text-decoration:none;background:#17181c;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.rv-bar a{display:none;background:#b71c1c}
-.rv-fav{margin:auto auto 12px;width:min(440px,100%);max-width:100%;max-height:80vh;border:0;border-radius:22px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
-.rv-fav::backdrop{background:rgba(20,5,5,.6)}
-.rv-fav header{display:flex;justify-content:space-between;align-items:center;font-size:1.2rem;font-weight:700;margin-bottom:12px}
-.rv-fav button{border:0;background:#f3f4f6;border-radius:10px;width:38px;height:38px}
-.rv-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eee}
-.rv-row img{width:76px;height:60px;object-fit:cover;border-radius:10px}
-.rv-row a{flex:1;color:#17181c;text-decoration:none;font-size:14px}
-.rv-row b{display:block;color:#b71c1c;font-size:16px}
+/* detaliu anunț */
+html body .property-wrapper{border:0!important;padding:12px}
+html body .property-title{border:0!important;padding:0!important;font-size:1.7rem}
+html body .property-title::before,html body .property-info :is(h2,h3,h4,h5)::before{display:none}
+html body .property-price{color:var(--ink)!important;font-size:2rem;font-weight:700}
+html body .badge-sale{border-radius:var(--r);background:var(--s);border:0;color:var(--ink)}
+html body .property-info :is(h2,h3,h4,h5){text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.15rem}
+html body :is(.info-list,.features-list)>*{border:0!important;border-bottom:1px solid var(--l)!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:10px 0!important}
+html body .info-list>*::before{display:none}
+
+/* agent */
+html body .agent-hero-section{background:#fff!important;padding:24px 0!important}
+html body .agent-hero-card{background:#fff!important}
+html body :is(.eyebrow,.agent-stat-grid,.agent-hero-card .badge){display:none!important}
+html body .agent-profile-card{text-align:center}
+html body .agent-profile-photo{width:140px!important;height:140px!important;min-height:0!important;border-radius:50%!important;border:0!important;margin-inline:auto;background-color:var(--s)}
+
+/* login */
+html body:has(.login-wrapper),html body .login-wrapper{background:var(--s)!important}
+html body .login-title{font-size:1.5rem}
+
+/* panou de administrare */
+html body .app .sidebar{margin:0;border-width:0 1px 0 0!important;border-radius:0!important}
+html body .app .navbtn{border:0;font-weight:500;text-align:left;padding:9px 12px}
+html body .app .navbtn.active{background:var(--ink)!important;color:#fff!important}
+html body .app .brand .dot{display:none}
+html body .app .content{background:var(--s)}
+html body .app .card{overflow:visible}
+html body .app .stats-section-title{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)}
+html body .app .stat-card__badge{display:none}
+html body .app .stat-card__value{color:var(--ink);font-weight:700}
+html body .app :is(#propertyForm,#projectForm) :is(h6,.form-section-title){text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem}
+html body .app #propertyForm>:has(button[type=submit]){position:sticky;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--l);padding-block:12px;margin-top:12px}
+html body .app .card-img-top{height:160px;object-fit:cover}
+
+/* favorite */
+.rv-heart{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border:1px solid var(--l);border-radius:50%;background:#fff;color:var(--a);font-size:18px}
+.rv-heart[aria-pressed=true]{background:var(--a);color:#fff}
+.rv-open{margin-left:auto;margin-right:10px;height:40px;padding:0 12px;border:1px solid var(--l);border-radius:var(--r);background:#fff;font-weight:600}
+@media(min-width:992px){.rv-open{margin:0}}
+.rv-fav{margin:auto;width:min(440px,calc(100% - 24px));max-height:80vh;border:0;border-radius:var(--r);padding:16px}
+.rv-fav::backdrop{background:rgba(0,0,0,.5)}
+.rv-fav header{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px}
+.rv-fav button{border:1px solid var(--l);background:#fff;border-radius:var(--r);width:36px;height:36px}
+.rv-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--l)}
+.rv-row img{width:72px;height:56px;object-fit:cover;border-radius:6px}
+.rv-row a{flex:1;color:var(--ink);text-decoration:none;font-size:14px}.rv-row b{display:block}
 
 @media(max-width:767px){
+ html body :is(input,select,textarea){font-size:16px}
  body .categories-section{padding:28px 0!important}
- body .categories-section .mb-5{margin-bottom:18px!important}
  body .categories-grid{grid-template-columns:1fr 1fr;gap:10px}
  body .category-card:last-child{grid-column:1/-1}
  body .category-card-inner{padding:14px;flex-direction:column;align-items:flex-start;gap:8px}
  body .category-card-inner p,body .category-arrow{display:none}
- body footer{padding-bottom:88px!important}
- body footer .row>*{margin-top:22px!important;padding-top:0;padding-bottom:0}
- .rv-bar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
- .rv-bar>*{flex:1}
- .rv-bar{transition:translate .25s,visibility .25s}
- .rv-bar.rv-hide{translate:0 160%;visibility:hidden}
- .rv-bar a{display:flex}
+ body footer .row>*{margin-top:22px!important;padding-block:0}
+ html body .sub-filter-btn{flex:0 0 auto}
+ html body :has(>.sub-filter-btn){flex-wrap:nowrap!important;overflow-x:auto}
 }
-/* toată suprafața cardului deschide anunțul */
-body .prop-card .card-body,body .prop-card .card-actions,body .prop-card .card-actions a{position:static!important;transform:none!important}
+
+html body .info-list{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 20px!important}
+html body .info-list>*{display:block!important;min-width:0}
+html body .info-list>* i{display:none}
+html body :is(.property-gallery,.gallery-image-container){border:0!important;padding:0!important}
+@media(min-width:992px){html body .navbar .nav-link-custom{font-size:14px;padding:8px!important;white-space:nowrap}}
+@media(min-width:992px) and (max-width:1399px){html body .nav-actions a.social-link{display:none}}
