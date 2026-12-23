@@ -1,21 +1,50 @@
+// Favorite: se păstrează în browserul vizitatorului, ca să le regăsească la revenire.
 (() => {
-  const root = document.currentScript.src.replace(/js\/theme\.js.*$/, "");
-  const nav = document.querySelector("nav.navbar");
-  if (!nav) return;
-  const L = {
-    ro: ["Toate ofertele", "Apartamente", "Case", "Terenuri", "Comercial", "Chirii", "Agenție imobiliară în Cahul"],
-    ru: ["Все объявления", "Квартиры", "Дома", "Участки", "Коммерческая", "Аренда", "Агентство недвижимости в Кагуле"],
-    en: ["All listings", "Apartments", "Houses", "Land", "Commercial", "Rentals", "Real estate agency in Cahul"]
+  const KEY = "rv_favs";
+  const L = { ro: ["Favorite", "Sună", "Apasă pe inimă la un anunț și îl găsești aici."], ru: ["Избранное", "Позвонить", "Нажмите на сердце у объявления, и оно появится здесь."], en: ["Saved", "Call", "Tap the heart on a listing to keep it here."] };
+  const t = () => L[document.documentElement.lang] || L.ro;
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  let favs = load();
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  const call = el("a", { href: "tel:+37379844040" }), open = el("button", { type: "button" });
+  const box = el("dialog", { className: "rv-fav" });
+  const bar = el("div", { className: "rv-bar" }, call, open);
+  document.body.append(bar, box);
+  const onScroll = () => bar.classList.toggle("rv-hide", scrollY < 300);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const toggle = item => {
+    favs = favs.some(f => f.u === item.u) ? favs.filter(f => f.u !== item.u) : [item, ...favs];
+    try { localStorage.setItem(KEY, JSON.stringify(favs)); } catch { }
+    draw();
   };
-  const urls = ["index.html#oferte", "pages/apartments.html", "pages/houses.html", "pages/lands.html", "pages/commercial.html", "pages/chirii.html"];
-  const top = document.createElement("div"), cats = document.createElement("div");
-  top.className = "rv-top"; cats.className = "rv-cats";
-  nav.before(top); nav.after(cats);
   const draw = () => {
-    const t = L[document.documentElement.lang] || L.ro;
-    top.innerHTML = `<span>${t[6]}</span><a href="tel:+37379844040">+373 79 844 040</a><a href="tel:029933255">0299 33 255</a>`;
-    cats.innerHTML = "<div>" + urls.map((u, i) => `<a href="${root + u}"${location.pathname.endsWith(u) ? ' aria-current="page"' : ""}>${t[i]}</a>`).join("") + "</div>";
+    call.textContent = t()[1];
+    open.textContent = `♥ ${t()[0]} (${favs.length})`;
+    document.querySelectorAll(".rv-heart").forEach(h => { const on = favs.some(f => f.u === h.dataset.u); h.setAttribute("aria-pressed", on); h.textContent = on ? "♥" : "♡"; });
+    const close = el("button", { type: "button", textContent: "✕", onclick: () => box.close() });
+    box.replaceChildren(el("header", {}, t()[0], close),
+      ...(favs.length ? favs.map(f => el("div", { className: "rv-row" },
+        el("img", { src: f.i, alt: "" }),
+        el("a", { href: f.u }, el("b", { textContent: f.p }), f.t),
+        el("button", { type: "button", textContent: "✕", onclick: () => toggle(f) }))) : [el("p", { textContent: t()[2] })]));
   };
-  draw();
+  const scan = () => {
+    let added = false;
+    document.querySelectorAll(".card").forEach(card => {
+      const a = card.querySelector(".card-actions a[href]"), img = card.querySelector(".card-img-top");
+      if (!a || !img || card.querySelector(".rv-heart")) return;
+      const item = { u: a.href, i: img.src, t: card.querySelector(".card-title")?.textContent.trim(), p: card.querySelector(".card-price")?.textContent.trim() };
+      const heart = el("button", { type: "button", className: "rv-heart", textContent: "♥", ariaLabel: t()[0], onclick: () => toggle(item) });
+      heart.dataset.u = item.u;
+      card.append(heart);
+      added = true;
+    });
+    if (added) draw();
+  };
+  open.onclick = () => box.showModal();
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ["lang"] });
+  draw(); scan();
 })();

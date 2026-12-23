@@ -1,30 +1,56 @@
-:root{--red:#b71c1c;--bg:#f4f5f7;--line:#e8e9ec}
-body{background:var(--bg)}
-.rv-top{background:#17181c;color:#fff;font-size:13px;padding:7px 12px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-.rv-top a{color:#fff;text-decoration:none;font-weight:600}
-body .navbar{box-shadow:none!important;border-bottom:1px solid var(--line);padding:8px 0!important}
-body .navbar-brand img{height:48px!important}
-.rv-cats{background:#fff;border-bottom:1px solid var(--line)}
-.rv-cats div{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;max-width:1320px;margin:auto;scrollbar-width:none}
-.rv-cats a{white-space:nowrap;padding:9px 16px;border-radius:10px;background:var(--bg);color:#17181c;text-decoration:none;font-weight:600;font-size:14px}
-.rv-cats a:first-child,.rv-cats a:hover,.rv-cats a[aria-current]{background:var(--red);color:#fff}
-body .hero{background:none;padding:16px 0 0;min-height:0}
-body .hero::before,body .hero::after{display:none}
-body .hero>.container{background:var(--red);border-radius:18px;padding:36px 28px;width:calc(100% - 24px)}
-body .hero h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.15}
-body .categories-section{padding:28px 0!important}
-body .categories-section .mb-5{margin-bottom:18px!important;text-align:left!important}
-body h2.display-6{font-size:1.5rem;font-weight:800}
-body .category-card,body .card:has(.card-price){background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:none;overflow:hidden;transition:box-shadow .2s}
-body .category-card:hover,body .card:has(.card-price):hover{box-shadow:0 10px 30px rgba(20,20,30,.1);transform:none}
-body .card .card-img-top{aspect-ratio:4/3;height:auto;object-fit:cover}
-body .card-price{color:var(--red);font-size:1.35rem;font-weight:800}
-body .card-title{font-size:1rem;line-height:1.35}
-body .btn{border-radius:10px}
+/* Reverie: strat vizual peste style.css. Hero-ul rămâne cel original. */
+body .hero-visual-features{height:auto}
+body .hero-visual-features>div+div{margin-top:18px}
+body #categorii h2,body #oferte h2{font-family:'Playfair Display',Georgia,serif;font-weight:700}
+body .categories-grid{gap:14px}
+@media(min-width:1100px){body .categories-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+body .category-card{border-radius:20px}
+
+body .prop-card{position:relative;border:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(60,10,10,.06),0 14px 34px rgba(60,10,10,.09);transition:transform .25s,box-shadow .25s}
+body .prop-card:has(a:focus-visible){outline:3px solid #b71c1c;outline-offset:2px}
+body .prop-card .prop-img-wrap{aspect-ratio:4/3;height:auto;overflow:hidden}
+body .prop-card .card-img-top{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+@media(hover:hover){body .prop-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(120,15,15,.18)}body .prop-card:hover .card-img-top{transform:scale(1.06)}}
+body .prop-card .card-body{display:flex;flex-direction:column;gap:14px;padding:16px}
+body .prop-card .card-head{flex-direction:column-reverse!important;flex-wrap:nowrap!important;gap:4px!important;margin:0 0 12px!important}
+body .prop-card .card-title{margin:0;min-height:0;font-size:1rem;font-weight:600}
+body .prop-card .card-price{font-size:1.6rem;font-weight:800;color:#b71c1c;margin:0;padding:0;background:none;border:0}
+body .prop-card .card-price i{display:none}
+body .prop-card .card-feature-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+body .prop-card .feature-item{margin:0!important;padding:0!important;min-width:0!important;gap:8px!important}
+body .prop-card .card-actions{margin-top:auto}
+body .prop-card .card-actions a{display:block!important;width:100%!important;padding:11px!important;border-radius:12px!important;background:#b71c1c!important;border-color:#b71c1c!important;color:#fff!important}
+body .prop-card .card-actions a::after{content:"";position:absolute;inset:0;z-index:2}
+@media(min-width:1200px){body[data-meta-title="meta.home_title"] #apartmentsGrid>div{flex:0 0 33.333%!important;max-width:33.333%!important;width:33.333%!important}}
+
+.rv-heart{position:absolute;top:12px;right:12px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#b71c1c;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.rv-heart[aria-pressed=true]{background:#b71c1c;color:#fff}
+.rv-bar{position:fixed;z-index:1040;right:20px;bottom:20px;display:flex;gap:10px}
+.rv-bar>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:50px;border:0;font-weight:700;text-decoration:none;background:#17181c;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.rv-bar a{display:none;background:#b71c1c}
+.rv-fav{margin:auto auto 12px;width:min(440px,100%);max-width:100%;max-height:80vh;border:0;border-radius:22px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.rv-fav::backdrop{background:rgba(20,5,5,.6)}
+.rv-fav header{display:flex;justify-content:space-between;align-items:center;font-size:1.2rem;font-weight:700;margin-bottom:12px}
+.rv-fav button{border:0;background:#f3f4f6;border-radius:10px;width:38px;height:38px}
+.rv-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eee}
+.rv-row img{width:76px;height:60px;object-fit:cover;border-radius:10px}
+.rv-row a{flex:1;color:#17181c;text-decoration:none;font-size:14px}
+.rv-row b{display:block;color:#b71c1c;font-size:16px}
+
 @media(max-width:767px){
- body .hero>.container{padding:24px 16px;text-align:center}
- body .hero .col-lg-5{display:none}
- body .categories-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- body .category-card-inner{padding:14px}
- .rv-top span{display:none}
+ body .categories-section{padding:28px 0!important}
+ body .categories-section .mb-5{margin-bottom:18px!important}
+ body .categories-grid{grid-template-columns:1fr 1fr;gap:10px}
+ body .category-card:last-child{grid-column:1/-1}
+ body .category-card-inner{padding:14px;flex-direction:column;align-items:flex-start;gap:8px}
+ body .category-card-inner p,body .category-arrow{display:none}
+ body footer{padding-bottom:88px!important}
+ body footer .row>*{margin-top:22px!important;padding-top:0;padding-bottom:0}
+ .rv-bar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .rv-bar>*{flex:1}
+ .rv-bar{transition:translate .25s,visibility .25s}
+ .rv-bar.rv-hide{translate:0 160%;visibility:hidden}
+ .rv-bar a{display:flex}
 }
+/* toată suprafața cardului deschide anunțul */
+body .prop-card .card-body,body .prop-card .card-actions,body .prop-card .card-actions a{position:static!important;transform:none!important}
