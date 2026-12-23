@@ -78,8 +78,8 @@
 <!-- ══════════════════════════════════════════════════════
      PROPERTY WRAPPER
 ══════════════════════════════════════════════════════ -->
-<div class="property-wrapper">
-  <div class="property-gallery">
+<div class="property-wrapper pv">
+<div class="property-gallery">
     <div class="gallery-image-container image-overlay-wrapper">
       <img id="mainImage" class="gallery-main" src="" alt="">
       
@@ -99,7 +99,7 @@
   </div>
 
   <aside class="property-info">
-    <h1 id="title" class="property-title"></h1>
+<h1 id="title" class="property-title"></h1>
     <div class="property-price">
       <span id="price"></span>
       <span class="badge-sale" id="transactionType"></span>
@@ -114,25 +114,25 @@
         <span data-i18n="property.send_message">Trimite mesaj</span>
       </a>
     </div>
-    <hr>
-    <h3 data-i18n="property.general_info">Informații generale</h3>
-    <ul class="info-list" id="generalInfo"></ul>
-    <h3 data-i18n="property.features">Caracteristici</h3>
-    <ul class="features-list" id="features"></ul>
-    <hr>
     <div class="agent-box">
       <img id="agentPhoto" alt="Agent Photo">
       <div class="agent-info">
         <strong data-i18n="property.agent_label">Agent Imobiliar</strong>
         <p id="agentName">—</p>
         <p class="agent-email"><a id="agentEmail" href="#" aria-label="Email agent">—</a></p>
-        <a id="agentPhone" class="fa fa-phone-alt me-3" href="#" aria-label="Call agent"> — </a>
+        <a id="agentPhone" class="pv-phone" href="#" aria-label="Call agent"> — </a>
       </div>
     </div>
   </aside>
+<div class="pv-main">
+<h3 data-i18n="property.general_info">Informații generale</h3>
+    <ul class="info-list" id="generalInfo"></ul>
+    <h3 data-i18n="property.features">Caracteristici</h3>
+    <ul class="features-list" id="features"></ul>
+    </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════
+  <!-- ══════════════════════════════════════════════════════
      FOOTER
 ══════════════════════════════════════════════════════ -->
 <footer class="container-fluid bg-dark text-white-50 footer pt-5" role="contentinfo">

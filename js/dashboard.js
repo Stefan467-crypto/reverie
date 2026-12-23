@@ -2475,6 +2475,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const sidebarToggle = document.querySelector(".sidebar-toggle");
   const sidebarOverlay = document.querySelector(".sidebar-overlay");
+  const closeBtn = Object.assign(document.createElement("button"), { type: "button", className: "rv-x", textContent: "✕", ariaLabel: "Închide meniul" });
+  closeBtn.addEventListener("click", () => document.body.classList.remove("sidebar-open"));
+  document.querySelector(".sidebar")?.prepend(closeBtn);
+  const addBtn = Object.assign(document.createElement("button"), { type: "button", className: "rv-add", textContent: "+", ariaLabel: "Adaugă proprietate" });
+  addBtn.addEventListener("click", () => document.querySelector('.navbtn[data-view="add"]')?.click());
+  sidebarToggle?.before(addBtn);
   sidebarToggle?.addEventListener("click", () => document.body.classList.toggle("sidebar-open"));
   sidebarOverlay?.addEventListener("click", () => document.body.classList.remove("sidebar-open"));
   document.addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("sidebar-open"); });

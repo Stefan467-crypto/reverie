@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 /* Reverie: un singur sistem vizual. Plat, linii fine, un singur accent. */
 :root{--a:#b71c1c;--ink:#18181b;--mu:#6b6b73;--l:#e4e4e7;--s:#f7f7f8;--r:8px}
-html body,html body :is(input,button,select,textarea,h1:not(.display-5),h2,h3,h4,h5,h6,a,p,span,div,label,td,th,li){font-family:Inter,system-ui,sans-serif}
+html body,html body :is(input,button,select,textarea,h1:not(.display-5),h2,h3,h4,h5,h6,a,p,span,div,label,td,th,li):not([class*="fa-"],.fa,.fas,.fab,.far){font-family:Inter,system-ui,sans-serif}
 html body :is(.card,.filters-card,.category-card,.prop-card,.property-wrapper,.property-gallery,.gallery-image-container,.agent-hero-card,.agent-profile-card,.stat-card,.login-box,.sidebar,.agent-box){border:1px solid var(--l)!important;border-radius:var(--r)!important;box-shadow:none!important;background:#fff!important}
 html body :is(.btn,.sub-filter-btn,.sort-toggle,.dropdown-toggle,.form-control,.form-select,.choices__inner,.navbtn,.btn-apel,.login-form button,.property-actions>*){border-radius:var(--r)!important;box-shadow:none!important;transform:none!important}
 html body :is(.btn-danger,.property-actions>:first-child,.login-form button[type=submit],.sub-filter-btn.active){background:var(--a)!important;border-color:var(--a)!important;color:#fff!important}
@@ -12,15 +12,6 @@ html body :focus-visible{outline:2px solid var(--a);outline-offset:2px}
 body .hero-visual-features{height:auto}body .hero-visual-features>div+div{margin-top:18px}
 body .categories-grid{gap:12px}
 @media(min-width:1100px){body .categories-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-
-/* antet de categorie: compact */
-html body .minimal-hero{background:#fff!important;border-bottom:1px solid var(--l);padding:20px 0!important;min-height:0!important}
-html body .minimal-hero::before,html body .minimal-hero::after{display:none}
-html body .minimal-hero *{text-align:left!important}
-html body .minimal-hero h1{color:var(--ink)!important;font-size:2rem;margin:12px 0 4px!important}
-html body .minimal-hero p{color:var(--mu)!important;font-size:1rem;margin:0!important}
-html body .minimal-hero a{color:var(--ink)!important;border:0!important;padding:0!important;background:none!important}
-html body .apartments-section{padding-top:24px!important}
 
 /* carduri de anunț */
 html body .prop-card{position:relative;overflow:hidden}
@@ -40,23 +31,6 @@ body .prop-card .card-actions{margin-top:auto;position:static!important}
 html body .prop-card .card-actions a{display:block;width:100%;padding:10px;position:static!important}
 body .prop-card .card-actions a::after{content:"";position:absolute;inset:0;z-index:2}
 @media(min-width:1200px){body[data-meta-title="meta.home_title"] #apartmentsGrid>div{flex:0 0 33.333%!important;max-width:33.333%!important}}
-
-/* detaliu anunț */
-html body .property-wrapper{border:0!important;padding:12px}
-html body .property-title{border:0!important;padding:0!important;font-size:1.7rem}
-html body .property-title::before,html body .property-info :is(h2,h3,h4,h5)::before{display:none}
-html body .property-price{color:var(--ink)!important;font-size:2rem;font-weight:700}
-html body .badge-sale{border-radius:var(--r);background:var(--s);border:0;color:var(--ink)}
-html body .property-info :is(h2,h3,h4,h5){text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.15rem}
-html body :is(.info-list,.features-list)>*{border:0!important;border-bottom:1px solid var(--l)!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:10px 0!important}
-html body .info-list>*::before{display:none}
-
-/* agent */
-html body .agent-hero-section{background:#fff!important;padding:24px 0!important}
-html body .agent-hero-card{background:#fff!important}
-html body :is(.eyebrow,.agent-stat-grid,.agent-hero-card .badge){display:none!important}
-html body .agent-profile-card{text-align:center}
-html body .agent-profile-photo{width:140px!important;height:140px!important;min-height:0!important;border-radius:50%!important;border:0!important;margin-inline:auto;background-color:var(--s)}
 
 /* login */
 html body:has(.login-wrapper),html body .login-wrapper{background:var(--s)!important}
@@ -107,3 +81,117 @@ html body .info-list>* i{display:none}
 html body :is(.property-gallery,.gallery-image-container){border:0!important;padding:0!important}
 @media(min-width:992px){html body .navbar .nav-link-custom{font-size:14px;padding:8px!important;white-space:nowrap}}
 @media(min-width:992px) and (max-width:1399px){html body .nav-actions a.social-link{display:none}}
+
+/* antet categorie și agent: același roșu ca pe pagina principală */
+html body :is(.minimal-hero,.agent-hero-section){position:relative;overflow:hidden;background:linear-gradient(135deg,#a81b1b,#5f0a0a 55%,#140606)!important;padding:28px 0 52px!important;min-height:0!important;margin:0}
+html body :is(.minimal-hero,.agent-hero-section)::after{content:"";display:block;position:absolute;inset:auto 0 -1px;height:30px;background:#fff;opacity:1;clip-path:ellipse(75% 100% at 30% 100%)}
+html body .minimal-hero::before{content:"\f1ad";font:900 210px/1 "Font Awesome 6 Free";position:absolute;inset:auto 6% 10px auto;width:auto;height:auto;background:none;color:#fff;opacity:.09}
+html body[data-cat=houses] .minimal-hero::before{content:"\f015"}html body[data-cat=lands] .minimal-hero::before{content:"\f279"}
+html body[data-cat=commercial] .minimal-hero::before{content:"\f54e"}html body[data-cat=chirii] .minimal-hero::before{content:"\f084"}
+html body .minimal-hero .container{position:relative;z-index:1;text-align:left!important}
+html body .minimal-hero :is(h1,p,a){text-align:left!important;color:#fff!important}
+html body .minimal-hero h1{font:700 clamp(2rem,6vw,3.2rem)/1.15 "Playfair Display",Georgia,serif;margin:14px 0 6px!important;overflow-wrap:anywhere}
+html body .minimal-hero p{opacity:.85;margin:0 0 18px!important;font-size:1rem}
+html body .minimal-hero a:not(.rv-cats a){background:none!important;border:0!important;padding:0!important}
+.rv-cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+html body .minimal-hero .rv-cats a{flex:0 0 auto;padding:9px 16px;border:1px solid rgba(255,255,255,.35);border-radius:var(--r);text-decoration:none;font-weight:600;font-size:14px}
+html body .minimal-hero .rv-cats a[aria-current]{background:#fff;color:var(--a)!important;border-color:#fff}
+html body .apartments-section{padding-top:20px!important}
+html body .ag{position:relative;z-index:1;display:flex;gap:28px;align-items:center;background:none!important;border:0!important;color:#fff}
+html body .ag .agent-profile-photo{flex:0 0 auto;width:168px!important;height:168px!important;min-height:0!important;margin:0;border-radius:50%!important;border:4px solid #fff!important;background-color:#7a2a2a;background-size:cover;background-position:center}
+html body .ag *{color:#fff}
+html body .ag h1{font:700 clamp(1.9rem,6vw,2.8rem)/1.15 "Playfair Display",Georgia,serif;margin:0 0 6px;overflow-wrap:anywhere}
+html body .ag p{margin:0 0 6px;opacity:.9}
+.ag-text{min-width:0}.ag-contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+html body .ag-contacts a{display:flex;gap:10px;align-items:center;min-height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.4);border-radius:var(--r);text-decoration:none;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+html body .ag-contacts a:first-child,html body .ag-contacts a:first-child *{background:#fff;color:var(--a)}
+
+/* detaliu anunț */
+html body .pv{display:grid!important;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"g s" "m s";grid-template-rows:auto 1fr;gap:24px 32px;align-items:start;max-width:1200px;margin:0 auto!important;padding:8px 20px 40px!important;border:0!important}
+html body .pv>*{min-width:0;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body .pv .property-gallery{grid-area:g;background:none!important}
+html body .pv .gallery-image-container{position:relative;aspect-ratio:3/2;height:auto!important;border-radius:12px!important;overflow:hidden;background:var(--s)!important}
+html body .pv .gallery-main{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;border-radius:0!important}
+html body .pv .gallery-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 0!important;box-shadow:none!important}
+html body .pv .gallery-thumbs *{box-shadow:none!important}
+.pv-count{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:3px 10px;font-size:13px}
+html body .pv .property-info{grid-area:s;position:sticky;top:90px!important;border:1px solid var(--l)!important;border-radius:12px;padding:22px!important;background:#fff;box-shadow:none}
+html body .pv .property-title{font-size:1.45rem;line-height:1.3;border:0!important;padding:0!important;margin:0 0 12px}
+html body .pv .property-title::before,html body .pv h3::before{display:none}
+html body .pv .property-price{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:2.1rem;font-weight:700;color:var(--ink);margin:0 0 16px}
+html body .pv .property-price #price{color:var(--a);font-size:inherit}
+html body .pv .badge-sale{font-size:12px;background:var(--s);color:var(--ink);border:0;border-radius:6px;padding:6px 10px}
+html body .pv .property-actions{display:grid;gap:8px;margin:0 0 18px}
+html body .pv .property-actions a{display:flex;justify-content:center;align-items:center;min-height:48px;width:100%;margin:0}
+html body .pv .agent-box{display:flex;gap:14px;align-items:center;margin:0;padding:16px 0 0!important;border:0!important;border-top:1px solid var(--l)!important;border-radius:0!important}
+html body .pv .agent-box img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:0;flex:0 0 60px}
+html body .pv .agent-info{min-width:0;overflow-wrap:anywhere}
+html body .pv .agent-info *{margin:0;text-transform:none;letter-spacing:0}
+html body .pv .agent-info strong{font-size:12px;color:var(--mu);font-weight:500}
+html body .pv .pv-phone{display:block;padding:0;background:none;border:0;font-weight:600;color:var(--a)}
+html body .pv-main{grid-area:m}
+html body .pv h3{font-size:1.2rem;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 10px}
+html body .pv .info-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:0 32px!important;margin:0 0 28px;padding:0;list-style:none}
+html body .pv .info-list li{display:block!important;margin:0;padding:11px 0!important;border:0!important;border-bottom:1px solid var(--l)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body .pv .info-list li div{display:flex;justify-content:space-between;gap:16px;text-align:right}
+html body .pv .info-list strong{font-weight:400;color:var(--mu);text-align:left}
+html body .pv .info-list span{font-weight:600}
+html body .pv .features-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:8px!important;padding:0;list-style:none}
+html body .pv .features-list li{margin:0;padding:10px 12px!important;border:1px solid var(--l)!important;border-radius:var(--r)!important;background:none!important;box-shadow:none!important}
+@media(max-width:991px){
+ html body .pv{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "s" "m";grid-template-rows:none;padding:0 16px 32px!important;gap:20px}
+ html body .pv .property-info{position:static;border:0!important;padding:0!important}
+}
+@media(max-width:767px){
+ html body .pv .gallery-image-container{margin:0;border-radius:12px!important;aspect-ratio:4/3}
+ html body .pv .gallery-thumbs{display:none}
+ html body .ag{flex-direction:column;text-align:center;gap:16px}
+ html body .ag .agent-profile-photo{width:128px!important;height:128px!important}
+ html body .ag-contacts{flex-direction:column}
+ html body .ag-contacts a{justify-content:center}
+ html body .minimal-hero::before{font-size:130px;right:-10px}
+}
+
+/* meniul panoului pe telefon și tabletă: ecran întreg, butoane mari */
+.rv-x,.rv-add{display:none}
+html body .app .navbtn::before{font:900 15px "Font Awesome 6 Free";content:"\f015";margin-right:10px}
+html body .app .navbtn[data-view=my]::before{content:"\f03a"}html body .app .navbtn[data-view=add]::before{content:"\f055"}
+html body .app .navbtn[data-view=admin-stats]::before{content:"\f080"}html body .app .navbtn[data-view=all]::before{content:"\f1ad"}
+html body .app .navbtn[data-view=projects]::before{content:"\f07b"}html body .app .navbtn[data-view=users]::before{content:"\f0c0"}
+@media(max-width:933px){
+ html body .app .sidebar{inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;overflow-y:auto;padding:16px 4px 32px;transform:translateY(100%);visibility:hidden;border:0!important}
+ html body .app .content{padding:16px!important}
+ html body.sidebar-open{overflow:hidden}
+ html body.sidebar-open .app .sidebar{transform:none;visibility:visible}
+ html body .app .sidebar-nav{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+ html body .app .sidebar-nav .small-muted{display:none}
+ html body .app .navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;text-align:center;border:1px solid var(--l)!important;font-size:14px}
+ html body .app .navbtn.d-none{display:none}
+ html body .app .navbtn::before{font-size:22px;margin:0}
+ html body .app .rv-x{display:block;position:absolute;top:14px;right:14px;width:48px;height:48px;border:1px solid var(--l);border-radius:var(--r);background:#fff;font-size:22px}
+ html body .app .topbar{position:sticky;top:0;z-index:50;background:#fff;margin:-16px -16px 14px;padding:10px 16px;border-bottom:1px solid var(--l);display:flex;flex-wrap:nowrap;align-items:center;gap:10px}
+ html body .app .topbar>:first-child{flex:1;min-width:0}
+ html body .app .topbar h1,html body .app .topbar .h4{font-size:1.1rem;margin:0!important}
+ html body .app .topbar :is(.small-muted,.account-label,.badge-code){display:none}
+ html body .app :is(.sidebar-toggle,.rv-add){display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px}
+ html body .app .rv-add{border:0;border-radius:var(--r);background:var(--a);color:#fff;font-size:24px}
+}
+
+html body :is(.minimal-hero,.agent-hero-section){border:0!important}
+html body .pv .property-actions{display:grid!important;grid-template-columns:1fr!important}
+html body .pv .property-actions a{width:100%!important;max-width:none!important;flex:none}
+html body .pv .agent-box{flex-direction:row!important;text-align:left!important;justify-content:flex-start!important}
+html body .pv .agent-info{text-align:left!important}
+html body .pv .info-list li::before,html body .pv .info-list li::after{display:none!important}
+html body .pv .info-list li div{flex-direction:row!important;align-items:baseline;width:100%}
+html body .pv .info-list :is(strong,span){display:block;margin:0!important}
+@media(min-width:934px){html body .app .navbtn{justify-content:flex-start!important}html body .app .navbtn>*{flex:0 0 auto}}
+@media(max-width:767px){html body .rv-cats{flex-wrap:wrap}}
+
+html body .pv .info-list{align-content:start;height:auto!important}
+html body .pv .info-list li,html body .pv .info-list li div{min-height:0!important;height:auto!important}
+html body .pv .info-list li div{margin:0!important;padding:0!important}
+html body .pv a#agentPhone{display:inline-block;margin:4px 0 0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;min-height:0;color:var(--a)}
+html body .apartments-section{position:relative;z-index:2;padding-top:28px!important;margin-top:0!important}
+@media(max-width:767px){html body .pv .gallery-image-container{margin:0!important;width:auto!important;max-width:none!important}}
+@media(max-width:767px){html body .pv .property-gallery{overflow:visible!important}}

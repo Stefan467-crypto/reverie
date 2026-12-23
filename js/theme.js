@@ -50,4 +50,55 @@
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ["lang"] });
   draw(); scan();
+
+  // Antet de categorie: comutator între categorii
+  const hero = document.querySelector(".minimal-hero .container");
+  if (hero) {
+    const N = { ro: ["Apartamente", "Case", "Terenuri", "Comercial", "Chirii"], ru: ["Квартиры", "Дома", "Участки", "Коммерция", "Аренда"], en: ["Apartments", "Houses", "Land", "Commercial", "Rentals"] };
+    const ids = ["apartments", "houses", "lands", "commercial", "chirii"];
+    const nav = el("nav", { className: "rv-cats" });
+    document.body.dataset.cat = ids.find(i => location.pathname.includes(i)) || "";
+    const cats = () => nav.replaceChildren(...ids.map((id, i) => {
+      const a = el("a", { href: id + ".html", textContent: (N[document.documentElement.lang] || N.ro)[i] });
+      if (id === document.body.dataset.cat) a.setAttribute("aria-current", "page");
+      return a;
+    }));
+    cats(); hero.append(nav);
+    new MutationObserver(cats).observe(document.documentElement, { attributeFilter: ["lang"] });
+  }
+  // Agent: telefonul și emailul devin apăsabile
+  const phone = document.getElementById("agentHeroPhone"), mail = document.getElementById("agentHeroEmail");
+  if (phone && mail) {
+    const link = () => {
+      document.getElementById("agCall").href = "tel:" + phone.textContent.replace(/[^+\d]/g, "");
+      document.getElementById("agMail").href = "mailto:" + mail.textContent.trim();
+    };
+    [phone, mail].forEach(n => new MutationObserver(link).observe(n, { childList: true }));
+    link();
+  }
+  // Galerie: glisare cu degetul și contor
+  const main = document.getElementById("mainImage"), thumbs = document.getElementById("thumbs");
+  if (main && thumbs) {
+    const count = el("span", { className: "pv-count" });
+    main.parentElement.append(count);
+    const update = () => {
+      const all = [...thumbs.querySelectorAll("img")], i = all.findIndex(x => x.classList.contains("active"));
+      count.hidden = all.length < 2;
+      count.textContent = `${Math.max(i, 0) + 1} / ${all.length}`;
+    };
+    new MutationObserver(update).observe(thumbs, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    update();
+    let x = null;
+    main.addEventListener("touchstart", e => { x = e.touches[0].clientX; }, { passive: true });
+    main.addEventListener("touchend", e => {
+      const d = e.changedTouches[0].clientX - x;
+      if (Math.abs(d) > 40) document.getElementById(d < 0 ? "nextBtn" : "prevBtn")?.click();
+    });
+    // fără poză de agent: ascunde imaginea ruptă
+    const ap = document.getElementById("agentPhoto");
+    const hide = () => { ap.hidden = true; };
+    ap?.addEventListener("error", hide);
+    new MutationObserver(() => { ap.hidden = !ap.getAttribute("src"); }).observe(ap, { attributeFilter: ["src"] });
+    if (ap && !ap.getAttribute("src")) hide();
+  }
 })();

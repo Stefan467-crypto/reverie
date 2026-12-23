@@ -103,63 +103,19 @@
 ══════════════════════════════════════════════════════ -->
   <section class="agent-hero-section py-5">
     <div class="container">
-      <article class="agent-hero-card shadow-sm rounded-4 overflow-hidden">
-        <div class="row g-4 align-items-center">
-          <div class="col-lg-7">
-            <p class="eyebrow text-uppercase fw-semibold mb-2" data-i18n="agentPage.eyebrow">Agent page</p>
-            <h1 id="agentHeroName" class="display-6 fw-bold mb-3">Agent Reverie</h1>
-            <p id="agentHeroIntro" class="lead text-muted mb-4" data-i18n="agentPage.intro">A dedicated specialist for premium listings, fast responses and tailored property guidance.</p>
-
-            <div class="d-flex flex-wrap gap-3 mb-4" id="agentHeroTags">
-              <span class="badge rounded-pill bg-light text-dark border" data-i18n="agentPage.tag_focus">Premium listings</span>
-              <span class="badge rounded-pill bg-light text-dark border" data-i18n="agentPage.tag_support">Personal support</span>
-              <span class="badge rounded-pill bg-light text-dark border" data-i18n="agentPage.tag_fast">Fast follow-up</span>
-            </div>
-
-            <a href="../../index.html#oferte" class="btn btn-outline-danger rounded-pill px-4 py-2 mb-4" type="button" >
-              <i class="fa-solid fa-arrow-left me-2"></i>
-              <span data-i18n="category_page.back">Înapoi la toate ofertele</span>
-            </a>
-
-            <div class="agent-stat-grid">
-              <div class="agent-stat-card">
-                <strong id="agentStatsListings">0</strong>
-                <span data-i18n="agentPage.stat_listings">available listings</span>
-              </div>
-              <div class="agent-stat-card">
-                <strong id="agentStatsExperience">15+</strong>
-                <span data-i18n="agentPage.stat_experience">years of experience</span>
-              </div>
-              <div class="agent-stat-card">
-                <strong id="agentStatsRegion">Cahul</strong>
-                <span data-i18n="agentPage.stat_region">local market focus</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-5">
-            <aside class="agent-profile-card p-4 rounded-4">
-              <div id="agentHeroPhoto" class="agent-profile-photo mb-3"></div>
-              <h2 id="agentHeroRole" class="h4 fw-bold mb-1">Real Estate Agent</h2>
-              <p class="text-muted mb-2">
-                <i class="fa-solid fa-phone me-2 opacity-50"></i>
-                <span class="small text-muted me-1" data-i18n="agentPage.label_phone">Telefon:</span>
-                <span id="agentHeroPhone">+373 00000000</span>
-              </p>
-              <p class="text-muted mb-2">
-                <i class="fa-solid fa-envelope me-2 opacity-50"></i>
-                <span class="small text-muted me-1" data-i18n="agentPage.label_email">Email:</span>
-                <span id="agentHeroEmail">agent@reverie.md</span>
-              </p>
-              <p class="text-muted mb-0">
-                <i class="fa-solid fa-location-dot me-2 opacity-50"></i>
-                <span class="small text-muted me-1" data-i18n="agentPage.label_location">Locație:</span>
-                <span id="agentHeroLocation">Cahul, Moldova</span>
-              </p>
-            </aside>
-          </div>
-        </div>
-      </article>
+      <article class="agent-hero-card ag">
+  <div id="agentHeroPhoto" class="agent-profile-photo"></div>
+  <div class="ag-text">
+    <p id="agentHeroRole">Agent Imobiliar</p>
+    <h1 id="agentHeroName">Agent Reverie</h1>
+    <p><b id="agentStatsListings">0</b> <span data-i18n="agentPage.stat_listings">oferte disponibile</span> · <span id="agentHeroLocation">Cahul</span></p>
+    <div class="ag-contacts">
+      <a id="agCall" href="#"><i class="fa-solid fa-phone"></i><span id="agentHeroPhone"></span></a>
+      <a id="agMail" href="#"><i class="fa-solid fa-envelope"></i><span id="agentHeroEmail"></span></a>
+    </div>
+    <span hidden id="agentStatsExperience"></span><span hidden id="agentStatsRegion"></span><span hidden id="agentHeroIntro"></span>
+  </div>
+</article>
     </div>
   </section>
 
