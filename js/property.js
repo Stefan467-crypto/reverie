@@ -33,15 +33,6 @@ function qp(key) {
 
 
 // ── Slug helpers
-function toSlug(str) {
-  return String(str || "")
-    .toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-}
 
 function getHashSlug() {
   return decodeURIComponent(window.location.hash.replace(/^#/, "")).trim() || null;
@@ -125,7 +116,7 @@ if (_hashSlug) {
   })();
   const { collection, getDocs, query, where } = fsMod;
 
-  const codeMatch = _hashSlug.match(/^(\d+)-/);
+  const codeMatch = (_hashSlug.match(/^(\d+)-/) || _hashSlug.match(/-(\d+)$/));
   if (codeMatch) {
     const codeFromSlug = codeMatch[1];
     const codeSnap = await getDocs(query(collection(_db, "properties"), where("code", "==", codeFromSlug)));
@@ -174,7 +165,6 @@ let current = 0;
 let lbl = "";
 
 function rerenderProperty() {
-  const lang = getCurrentLanguage();
 
 
   const rawStatus = p.status ?? p.state ?? p.availability ?? "active";
@@ -282,8 +272,6 @@ function rerenderProperty() {
   }
 
 
-  const callBtnIcon = callBtn?.querySelector("i");
-  const msgBtnIcon = messageBtn?.querySelector("i");
   if (callBtn) callBtn.innerHTML = `<i class="fa fa-phone-alt me-2"></i>${t("property.call_agent")}`;
   if (messageBtn) messageBtn.innerHTML = `<i class="fa fa-envelope me-2"></i>${t("property.send_message")}`;
 

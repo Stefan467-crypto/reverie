@@ -1,4 +1,4 @@
-import { normalizeType, normalizeStatus, normalizeTransaction } from "./i18n.js";
+import { normalizeType, normalizeTransaction } from "./i18n.js";
 
 const FB_CONFIG = {
   apiKey: "AIzaSyCqXpk1NuWfiq6QjHViK80HLl9zwFVGNGo",

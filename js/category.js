@@ -1,7 +1,7 @@
 import {
   initI18n, t, onLanguageChange, getCurrentLanguage,
   normalizeType, normalizeTransaction, normalizeStatus,
-  translateType, translateTransaction, translateStatus,
+  translateType, translateStatus,
   translatePropertyTypeRaw, generateTitle, translateLocation,
   roomsLabel
 } from "./i18n.js";
@@ -43,12 +43,10 @@ function toSlug(str) {
 function buildPropertySlug(p) {
   const code = String(p.code || p.id || "");
   const tx = normalizeTransaction(p.transactionType || "sale");
-  const txRO = tx === "rent" ? "se-inchiriaza" : "se-vinde";
   const type = toSlug(String(p.propertyType || "proprietate"));
   const loc = toSlug(String(p.region || "").split(",")[0].trim());
-  const price = typeof p.price === "number" ? p.price : "";
-  const parts = [code, txRO, type, loc, price ? `${price}e` : ""].filter(Boolean);
-  return parts.join("-");
+  const kind = tx === "rent" ? "chirie" : "vanzare";
+  return [type, loc, kind, code].filter(Boolean).join("-");
 }
 
 
@@ -663,7 +661,6 @@ async function initPropertyGrid() {
   // ── Pagination state
   const ITEMS_PER_PAGE = 12;
   let currentPage = 1;
-  let filteredItems = [];
 
   function renderPagination(totalItems, container) {
     if (!container) return;

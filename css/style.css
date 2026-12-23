@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap');
 
-
 /* ─────────────────────────────────────────────────────────
    CSS VARIABLES
 ───────────────────────────────────────────────────────── */
@@ -39,7 +38,6 @@
     --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     --t: 180ms;
 }
-
 
 /* ─────────────────────────────────────────────────────────
    RESET & BASE
@@ -88,7 +86,6 @@ button:focus:not(:focus-visible),
 a:focus:not(:focus-visible) {
     outline: none;
 }
-
 
 /* ─────────────────────────────────────────────────────────
    NAVBAR
@@ -243,20 +240,11 @@ a:focus:not(:focus-visible) {
     }
 }
 
-
 /* ─────────────────────────────────────────────────────────
    PROJECTS SECTION
 ───────────────────────────────────────────────────────── */
 .projects-section {
     background: linear-gradient(180deg, #fff 0%, #fff8f8 100%);
-}
-
-.section-kicker {
-    color: var(--red);
-    text-transform: uppercase;
-    letter-spacing: .18em;
-    font-size: .82rem;
-    font-weight: 700;
 }
 
 .project-card {
@@ -313,7 +301,6 @@ a:focus:not(:focus-visible) {
         transform: translateX(-50%);
     }
 }
-
 
 @media (max-width: 768px) {
     .project-card-wrap {
@@ -401,7 +388,6 @@ a:focus:not(:focus-visible) {
 .navbar-hamburger.active .hamburger-bar:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
 }
-
 
 /* ─────────────────────────────────────────────────────────
    MOBILE MENU
@@ -620,7 +606,6 @@ a:focus:not(:focus-visible) {
     }
 }
 
-
 /* ─────────────────────────────────────────────────────────
    HERO
 ───────────────────────────────────────────────────────── */
@@ -799,7 +784,6 @@ a:focus:not(:focus-visible) {
     }
 }
 
-
 /* ─────────────────────────────────────────────────────────
    MINIMAL HERO (For Category Pages)
 ───────────────────────────────────────────────────────── */
@@ -823,7 +807,6 @@ a:focus:not(:focus-visible) {
         padding: 9rem 0 5rem;
     }
 }
-
 
 /* ─────────────────────────────────────────────────────────
    APARTMENTS / LISTINGS SECTION
@@ -897,7 +880,6 @@ a:focus:not(:focus-visible) {
         grid-template-columns: 1fr;
     }
 }
-
 
 /* ── Property card — ORIGINAL DESIGN PRESERVED ── */
 .apartments-section .apart-card {
@@ -1058,13 +1040,6 @@ a:focus:not(:focus-visible) {
     transform: translateY(0);
 }
 
-.apartments-section .apart-card .apart-code {
-    color: #6f6f6f;
-    font-size: 0.82rem;
-    margin-top: 0.15rem;
-    white-space: nowrap;
-}
-
 /* Status overlay */
 .apartments-section .apart-card .prop-status-overlay {
     position: absolute;
@@ -1158,7 +1133,6 @@ a:focus:not(:focus-visible) {
     }
 }
 
-
 /* ── Watermark ── */
 .image-overlay-wrapper {
     position: relative;
@@ -1172,90 +1146,6 @@ a:focus:not(:focus-visible) {
     object-fit: cover;
     display: block;
 }
-
-.image-watermark {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.9rem;
-    pointer-events: none;
-    z-index: 10;
-}
-
-.image-watermark img {
-    width: 92px;
-    max-width: 9vw;
-    height: auto;
-    opacity: 0.4;
-    filter: grayscale(1) contrast(1.02);
-}
-
-.image-overlay-wrapper .image-watermark img {
-    width: auto !important;
-    max-width: 84px;
-    height: auto;
-    object-fit: contain;
-}
-
-.apartments-section .image-overlay-wrapper .image-watermark img {
-    max-width: 72px;
-    opacity: 0.36;
-}
-
-.property-gallery .image-overlay-wrapper .image-watermark img,
-.lightbox-container .image-overlay-wrapper .image-watermark img {
-    max-width: 180px;
-    opacity: 0.42;
-}
-
-.apartments-section .apart-card .prop-img-wrap .prop-wmark {
-    position: absolute;
-    right: 0.6rem;
-    bottom: 0.6rem;
-    z-index: 3;
-    pointer-events: none;
-    display: block;
-}
-
-.apartments-section .apart-card .prop-img-wrap .prop-wmark img {
-    display: block;
-    width: clamp(56px, 14vw, 120px);
-    height: auto;
-    opacity: 0.34;
-    filter: grayscale(1) contrast(1.02);
-}
-
-.prop-wmark:empty,
-.image-watermark:empty,
-.wm-center:empty {
-    display: none !important;
-}
-
-.wm-center {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-@media (max-width: 420px) {
-    .image-watermark img {
-        width: 72px;
-        max-width: 18vw;
-        opacity: 0.34;
-    }
-
-    .apartments-section .image-overlay-wrapper .image-watermark img {
-        max-width: 64px;
-    }
-
-    .property-gallery .image-overlay-wrapper .image-watermark img,
-    .lightbox-container .image-overlay-wrapper .image-watermark img {
-        max-width: 120px;
-    }
-}
-
 
 /* ─────────────────────────────────────────────────────────
    FILTERS CARD
@@ -1468,7 +1358,6 @@ a:focus:not(:focus-visible) {
     margin-top: 0;
 }
 
-
 /* ─────────────────────────────────────────────────────────
    SORT DROPDOWN
 ───────────────────────────────────────────────────────── */
@@ -1498,11 +1387,6 @@ a:focus:not(:focus-visible) {
     box-shadow: 0 6px 20px rgba(183, 28, 28, 0.08);
 }
 
-.sort-toggle .sort-label {
-    color: var(--red);
-    font-weight: 800;
-}
-
 .sort-toggle .caret {
     transition: transform 200ms var(--ease);
     font-size: 0.85rem;
@@ -1518,11 +1402,6 @@ a:focus:not(:focus-visible) {
     color: #fff;
     border: none;
     box-shadow: 0 10px 30px var(--red-glow);
-}
-
-.sort-toggle.active .sort-label {
-    color: #fff;
-    font-weight: 800;
 }
 
 .sort-menu {
@@ -1585,7 +1464,6 @@ a:focus:not(:focus-visible) {
         left: 8px;
     }
 }
-
 
 /* ─────────────────────────────────────────────────────────
    CUSTOM DROPDOWN (FILTERS)
@@ -1741,24 +1619,6 @@ a:focus:not(:focus-visible) {
     background: #fff;
 }
 
-.dropdown-select-all {
-    padding: 10px 12px;
-    background-color: #fff;
-    border: none;
-    border-bottom: 1px solid rgba(183, 28, 28, 0.08);
-    cursor: pointer;
-    font-size: 0.83rem;
-    font-weight: 600;
-    color: var(--red);
-    transition: background-color var(--t);
-    text-align: left;
-    font-family: inherit;
-}
-
-.dropdown-select-all:hover {
-    background-color: rgba(183, 28, 28, 0.04);
-}
-
 .dropdown-options {
     padding: 4px 0;
     overflow-y: auto;
@@ -1825,7 +1685,6 @@ a:focus:not(:focus-visible) {
     border-bottom: 2px solid #fff;
     transform: rotate(-45deg);
 }
-
 
 /* ─────────────────────────────────────────────────────────
    PRICE RANGE SLIDER
@@ -1899,7 +1758,6 @@ a:focus:not(:focus-visible) {
     border: 3px solid var(--red);
 }
 
-
 /* ─────────────────────────────────────────────────────────
    RESULTS & MISC LISTING
 ───────────────────────────────────────────────────────── */
@@ -1943,69 +1801,6 @@ a:focus:not(:focus-visible) {
 
 #searchInput::placeholder {
     color: #999;
-}
-
-.apart-code {
-    text-align: right;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--red);
-    margin-top: 8px;
-    opacity: 0.85;
-}
-
-.raions-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.raion-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
-    border-radius: 20px;
-    background: #fff;
-    color: var(--red);
-    border: 1px solid rgba(179, 0, 0, 0.12);
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-
-.raion-item input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--red);
-}
-
-.raion-item.extra {
-    display: none;
-}
-
-.raion-badge {
-    background: #fff;
-    color: var(--red);
-    border: 1px solid rgba(179, 0, 0, 0.16);
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 0.75rem;
-}
-
-.view-more {
-    border-color: rgba(179, 0, 0, 0.14);
-    color: var(--red);
-    font-size: 0.8rem;
-    padding: 4px 8px;
-}
-
-.view-more:hover {
-    background: rgba(179, 0, 0, 0.04);
-}
-
-.more-details {
-    color: #333;
-    font-size: 0.85rem;
 }
 
 /* ── Pagination ──────────────────────────────────────────────────── */
@@ -2106,55 +1901,8 @@ a:focus:not(:focus-visible) {
     }
 }
 
-.type-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-}
-
-.type-item {
-    background: transparent;
-    border: none;
-    text-align: left;
-    padding: 6px 0;
-    font-size: 1.05rem;
-    color: #222;
-    cursor: pointer;
-}
-
-.type-item.active {
-    color: var(--red);
-    font-weight: 700;
-}
-
-.sort-btn {
-    color: #222;
-}
-
-.sort-btn.active {
-    color: var(--red);
-    border-color: rgba(183, 28, 28, 0.18);
-    font-weight: 700;
-}
-
 .apart-card .card-body {
     padding: 12px;
-}
-
-@media (max-width: 576px) {
-    .type-item {
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .raions-list {
-        gap: 6px;
-    }
-
-    .raion-item {
-        font-size: 0.85rem;
-    }
 }
 
 .apartments-section .row>[class*="col-"] {
@@ -2202,7 +1950,6 @@ a:focus:not(:focus-visible) {
     display: flex;
     flex-direction: column;
 }
-
 
 /* ─────────────────────────────────────────────────────────
    SERVICES SECTION
@@ -2300,7 +2047,6 @@ a:focus:not(:focus-visible) {
     }
 }
 
-
 /* ─────────────────────────────────────────────────────────
    CONTACT / AGENTS SECTION
 ───────────────────────────────────────────────────────── */
@@ -2382,7 +2128,6 @@ a:focus:not(:focus-visible) {
         height: 86px;
     }
 }
-
 
 /* ─────────────────────────────────────────────────────────
    AGENT HERO
@@ -2572,7 +2317,6 @@ a:focus:not(:focus-visible) {
     letter-spacing: 0.04em;
 }
 
-
 /* ─────────────────────────────────────────────────────────
    SELECT & FORM ELEMENTS
 ───────────────────────────────────────────────────────── */
@@ -2644,7 +2388,6 @@ select optgroup,
     color: var(--red);
     background-color: rgba(183, 28, 28, 0.04);
 }
-
 
 /* ─────────────────────────────────────────────────────────
    RESPONSIVE — NAVBAR BREAKPOINTS
@@ -2839,82 +2582,10 @@ select optgroup,
 }
 
 /* ── CATEGORY PAGE LAYOUT ─────────────────────────────────────── */
-.cat-hero {
-    background: linear-gradient(135deg, #b71c1c 0%, #c62828 60%, #e53935 100%);
-    padding: 3.5rem 0 2.5rem;
-    color: #fff;
-}
-
-.cat-hero .back-link {
-    color: rgba(255, 255, 255, 0.75);
-    text-decoration: none;
-    font-size: .875rem;
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    margin-bottom: 1.25rem;
-    transition: color .2s;
-}
-
-.cat-hero .back-link:hover {
-    color: #fff;
-}
-
-.cat-hero h1 {
-    font-size: 2.25rem;
-    font-weight: 800;
-    margin: 0 0 .5rem;
-}
-
-.cat-hero .cat-count-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    background: rgba(255, 255, 255, .18);
-    border-radius: 2rem;
-    padding: .35rem .85rem;
-    font-size: .88rem;
-    font-weight: 600;
-}
-
-.cat-listings-section {
-    background: #f9f9f9;
-    min-height: 50vh;
-    padding: 2.5rem 0 4rem;
-}
-
-.cat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
-.cat-loading {
-    text-align: center;
-    padding: 4rem 1rem;
-    color: #888;
-    font-size: 1rem;
-}
-
-.cat-empty {
-    text-align: center;
-    padding: 4rem 1rem;
-}
-
-.cat-empty i {
-    font-size: 2.5rem;
-    color: #ccc;
-    margin-bottom: 1rem;
-    display: block;
-}
 
 /* ── RESPONSIVE ─────────────────────────────────────────────── */
 @media (max-width: 1100px) {
     .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .cat-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -2948,74 +2619,6 @@ select optgroup,
     .category-arrow {
         display: none;
     }
-
-    .cat-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .cat-hero h1 {
-        font-size: 1.6rem;
-    }
 }
-
 
 /* ── ROOMS FILTER TABS ──────────────────────────────────────── */
-.rooms-filter-wrap {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-.rooms-filter-label {
-    font-size: .85rem;
-    font-weight: 600;
-    color: #666;
-    white-space: nowrap;
-}
-
-.rooms-filter-tabs {
-    display: flex;
-    gap: .5rem;
-    flex-wrap: wrap;
-}
-
-.rooms-tab {
-    padding: .42rem 1.1rem;
-    border-radius: 999px;
-    border: 1.5px solid var(--red-border);
-    background: #fff;
-    color: #555;
-    font-size: .88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background .18s, color .18s, border-color .18s, transform .15s;
-    white-space: nowrap;
-}
-
-.rooms-tab:hover {
-    border-color: var(--red);
-    color: var(--red);
-    background: var(--red-light);
-}
-
-.rooms-tab.active {
-    background: var(--red);
-    color: #fff;
-    border-color: var(--red);
-}
-
-.rooms-tab:active {
-    transform: scale(.96);
-}
-
-@media (max-width: 480px) {
-    .rooms-filter-wrap {
-        gap: .6rem;
-    }
-
-    .rooms-tab {
-        padding: .38rem .85rem;
-        font-size: .82rem;
-    }
-}

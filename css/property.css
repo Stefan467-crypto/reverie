@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
 
-
 /* CSS Variables */
 :root {
     --red-700: #b71c1c;
@@ -34,7 +33,6 @@
     box-sizing: border-box;
 }
 
-
 /* Base reset */
 body {
     font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -46,7 +44,6 @@ body {
     margin-top: 48px;
     -webkit-font-smoothing: antialiased;
 }
-
 
 /* Property layout wrapper */
 .property-wrapper {
@@ -65,7 +62,6 @@ body {
     align-items: stretch;
 }
 
-
 /* Gallery */
 .property-gallery {
     display: flex;
@@ -76,7 +72,6 @@ body {
     align-self: start;
     min-width: 0;
 }
-
 
 /* Property info panel */
 .property-info {
@@ -98,7 +93,6 @@ body {
 .agent-info {
     min-width: 0;
 }
-
 
 .gallery-image-container {
     position: relative;
@@ -130,7 +124,6 @@ body {
     box-shadow: 0 36px 80px rgba(0, 0, 0, 0.14);
 }
 
-
 /* Status overlay */
 .status-overlay {
     position: absolute;
@@ -157,7 +150,6 @@ body {
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
     font-size: clamp(0.9rem, 1.2vw, 1.1rem);
 }
-
 
 /* Slider buttons */
 .slider-btn {
@@ -193,7 +185,6 @@ body {
 .slider-btn-next {
     right: 16px;
 }
-
 
 /* Thumbnails */
 .gallery-thumbs {
@@ -239,7 +230,6 @@ body {
     box-shadow: 0 12px 28px rgba(183, 28, 28, 0.18);
 }
 
-
 .thumb-status-overlay {
     position: absolute;
     inset: 0;
@@ -275,7 +265,6 @@ body {
     padding: var(--space-md);
 }
 
-
 /* Property title */
 .property-title {
     font-size: clamp(2rem, 3vw, 3.2rem);
@@ -288,7 +277,6 @@ body {
     overflow-wrap: break-word;
     word-break: break-word;
 }
-
 
 /* Price display */
 .property-price {
@@ -319,7 +307,6 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
-
 
 /* Action buttons */
 .property-actions {
@@ -397,7 +384,6 @@ body {
     margin: 0 0 var(--space-sm) 0;
 }
 
-
 .info-list,
 
 /* Features list */
@@ -410,7 +396,6 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.2rem;
 }
-
 
 .info-list li,
 .features-list li {
@@ -433,14 +418,12 @@ body {
     min-height: 80px;
 }
 
-
 .info-list li:hover,
 .features-list li:hover {
     transform: translateY(-2px);
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.10);
     border-color: rgba(183, 28, 28, 0.25);
 }
-
 
 .info-list li::before,
 .features-list li::before {
@@ -454,14 +437,12 @@ body {
     margin-top: 4px;
 }
 
-
 .info-list li > div,
 .features-list li > div {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
-
 
 .info-list li strong,
 .features-list li strong {
@@ -478,7 +459,6 @@ body {
     word-break: normal;
     overflow-wrap: anywhere;
 }
-
 
 .info-list li span,
 .features-list li span {
@@ -498,18 +478,15 @@ body {
     overflow-wrap: anywhere;
 }
 
-
 .info-list li,
 .features-list li {
     word-break: normal;
     overflow-wrap: anywhere;
 }
 
-
 .features-list li {
     grid-template-columns: 24px 1fr;
 }
-
 
 /* Responsive breakpoints */
 @media (max-width: 992px) {
@@ -757,7 +734,6 @@ body {
     }
 }
 
-
 .status-overlay {
     position: absolute;
     inset: 0;
@@ -785,7 +761,6 @@ body {
     box-shadow: 0 22px 56px rgba(0, 0, 0, 0.14);
     font-size: clamp(0.95rem, 1.3vw, 1.15rem);
 }
-
 
 .slider-btn {
     position: absolute;
@@ -825,7 +800,6 @@ body {
 .slider-btn-next {
     right: 18px;
 }
-
 
 .gallery-thumbs {
     display: grid;
@@ -881,7 +855,6 @@ body {
     transform: scale(1.02);
 }
 
-
 .lightbox-close {
     position: absolute;
     top: 20px;
@@ -908,7 +881,6 @@ body {
     box-shadow: 0 20px 52px rgba(183, 28, 28, 0.16);
 }
 
-
 @keyframes overlayFadeIn {
     from {
         opacity: 0;
@@ -930,7 +902,6 @@ body {
         transform: translateY(0);
     }
 }
-
 
 body.lightbox-open {
     overflow: hidden;
@@ -966,26 +937,13 @@ body.lightbox-open {
     animation: contentSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-
-.lightbox-container .image-watermark img {
-    width: clamp(120px, 22vw, 220px);
-    opacity: 0.42;
-}
-
-
 @media (max-width: 520px) {
     .lightbox-content { width: 96%; max-width: 96vw; height: 86vh; }
-    .lightbox-container .image-watermark img { width: clamp(88px, 24vw, 140px); opacity: 0.38; }
-    .lightbox-container .image-watermark { padding: 0.6rem; }
 }
 
 @media (max-width: 360px) {
     .lightbox-content { height: 80vh; }
-    .lightbox-container .image-watermark img { width: clamp(72px, 26vw, 110px); opacity: 0.34; }
 }
-
-
-.lightbox-container .image-watermark:empty { display: none !important; }
 @media (max-width: 768px) {
     .lightbox-content {
         width: 96%;

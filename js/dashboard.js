@@ -17,10 +17,10 @@ import {
 
 import {
   initI18n, t, onLanguageChange, getCurrentLanguage, translatePage,
-  normalizeStatus, normalizeTransaction, translateStatus, translateTransaction,
+  normalizeStatus, normalizeTransaction, translateStatus,
   translatePropertyTypeRaw, translateFeature,
   generateTitle, formatLocation, translateLocation,
-  getAllFeaturesSorted, ALL_FEATURES_RO,
+  getAllFeaturesSorted,
   translateRegionOptions,
 } from "./i18n.js";
 import { initLangSwitcher } from "./langSwitcher.js";
